@@ -1,6 +1,6 @@
 # The fastest tearing mode of a resistive current sheet
 
-Xulei Sun
+Xulei Sun (Yale University) and Ruiyang Hu (Shanghai Jiao Tong University)
 
 The paper is [paper/main.pdf](paper/main.pdf) (source [paper/main.tex](paper/main.tex)). It studies the linear tearing instability of a plane current sheet with field F(x) e_y in two-dimensional incompressible resistive magnetohydrodynamics, for smooth odd monotone profiles such as F = tanh x, with constant resistivity or with resistivity carried by the flow, as the resistivity eta tends to zero.
 
@@ -13,13 +13,14 @@ The paper is [paper/main.pdf](paper/main.pdf) (source [paper/main.tex](paper/mai
 - Theorem E: the visco-resistive law eta^{5/6} nu^{-1/6}.
 - Theorem F: for fixed viscosity and resistivity, a growing mode of the constant-resistivity model implies nonlinear instability in L^2.
 
-The proofs are analytic and are contained in the paper. **The programs in this repository are numerical checks of the formulas. They are not part of any proof.**
+The proofs are analytic and are contained in the paper. Every numbered theorem, proposition, lemma and corollary is also proved in Lean 4 with Mathlib, see [lean/README.md](lean/README.md). **The programs in `code/` are numerical checks of the formulas. They are not part of any proof.**
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `paper/` | `main.tex`, `main.pdf`, `figures/` |
+| `lean/` | Lean 4 proof of all numbered statements |
 | `code/` | three numerical programs and the plotting script |
 | `reference_output/` | output of the three programs from the reference run |
 
@@ -59,6 +60,24 @@ The redirections overwrite the reference output; redirect elsewhere to keep it f
 | `make_figures.py` | 7 s | 0.15 GB |
 
 A rerun from a copy of this repository reproduced the three output files byte for byte. On other hardware or library versions the last digits may differ. The maximum of the growth rate is very flat, so the position of the maximum at the smallest resistivities is less accurate than its value.
+
+## Formal proof
+
+[`lean/Tearing/Main.lean`](lean/Tearing/Main.lean) states the main theorems. The table in [lean/README.md](lean/README.md) gives the Lean name of every numbered statement. With elan installed:
+
+```sh
+cd lean
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+```
+
+The theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+## Changes in version 2
+
+- Added the Lean proof and Section 13 of the paper, which describes it. The theorems and written proofs are unchanged.
+- Added Ruiyang Hu as an author.
 
 ## Licence
 

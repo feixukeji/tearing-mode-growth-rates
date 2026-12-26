@@ -29,7 +29,8 @@
 
 \title{The fastest tearing mode of a resistive current sheet:\\
 growth rate $c\,\eta^{1/2}$ at wavenumber $\kappa\,\eta^{1/4}$}
-\author{Xulei Sun\\ Yale University\\ \texttt{xulei.sun@yale.edu}}
+\author{Xulei Sun\\ Yale University\\ \texttt{xulei.sun@yale.edu}
+\and Ruiyang Hu\\ Shanghai Jiao Tong University\\ \texttt{huruiyang@sjtu.edu.cn}}
 \date{December 2026}
 
 \begin{document}
@@ -55,7 +56,8 @@ also prove the visco-resistive law $\eta^{5/6}\nu^{-1/6}$, and we show that for
 fixed viscosity and resistivity a growing mode of the constant-resistivity model
 implies nonlinear instability in $L^2$. The growth rates are obtained from
 variational bounds and energy identities for the full eigenvalue problem, which
-are uniform in the wavenumber.
+are uniform in the wavenumber. All numbered theorems, propositions, lemmas and
+the corollary have been verified in Lean~4 with Mathlib.
 \end{abstract}
 
 \setcounter{tocdepth}{1}
@@ -232,7 +234,7 @@ In both models, as $\eta\to0$,
 the maximum is attained, and every maximizing wavenumber satisfies
 $k_*(\eta)=(\kappa_*+o(1))\,\eta^{1/4}$. For $F=\tanh x$,
 \[
-\lambda_*=0.508169\ldots,\qquad\kappa_*=1.359053\ldots,\qquad c_*=0.623494\ldots
+\lambda_*\approx0.508169,\qquad\kappa_*\approx1.359053,\qquad c_*\approx0.623494 .
 \]
 \end{maintheorem}
 
@@ -438,8 +440,8 @@ Section \ref{sec:max} treats very long waves and proves Theorems \ref{thm:max}
 and \ref{thm:all}. Sections \ref{sec:diffusion}, \ref{sec:visc} and
 \ref{sec:nonlinear} prove Theorems \ref{thm:diffusion}, \ref{thm:visc} and
 \ref{thm:nonlinear}. Section \ref{sec:other} treats other profiles, Section
-\ref{sec:numerics} reports numerical checks and Section \ref{sec:open} lists
-open problems. A table of notation is at the end.
+\ref{sec:numerics} reports numerical checks, Section \ref{sec:formal} describes
+the formal proof and Section \ref{sec:open} lists open problems. A table of notation is at the end.
 
 %=====================================================================
 \section{Outer problem, operators and Barston's criterion}\label{sec:framework}
@@ -1955,6 +1957,88 @@ The shading indicates the ranges; their borders are not sharp.}
 \end{figure}
 
 %=====================================================================
+\section{Formal proof}\label{sec:formal}
+
+The directory \texttt{lean/} that accompanies the paper contains a proof in Lean~4
+\cite{Lean} with Mathlib \cite{Mathlib} of every numbered theorem, proposition,
+lemma and corollary. It assumes only the hypotheses stated in the paper. Results
+quoted here from the literature are either proved there or avoided. The file \texttt{Tearing/Main.lean} states Theorems
+\ref{thm:fixed}--\ref{thm:nonlinear}, Corollary \ref{cor:SP}, Theorem
+\ref{thm:wholeline} and Proposition \ref{prop:nonmono}.
+Table \ref{tab:lean} lists the names.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Paper & Lean\\
+\midrule
+Theorems \ref{thm:fixed}, \ref{thm:max}, \ref{thm:diffusion} & \texttt{TheoremA},
+\texttt{TheoremB}, \texttt{TheoremB\_tanh}, \texttt{TheoremC}\\
+Theorem \ref{thm:all}(a)--(e) & \texttt{TheoremD\_a}, \dots, \texttt{TheoremD\_e}\\
+Theorems \ref{thm:visc}, \ref{thm:nonlinear}, Corollary \ref{cor:SP} &
+\texttt{TheoremE}, \texttt{TheoremF}, \texttt{Corollary1\_1}\\
+\eqref{eq:Hdef}--\eqref{eq:constants} & \texttt{constants\_def}, \texttt{H\_lam}\\
+Lemmas \ref{lem:outer}, \ref{lem:fredholm} & \texttt{HypN.Lem21a},
+\texttt{HypN.Lem21b}, \texttt{HypN.Lem21}, \texttt{Lem22}\\
+Lemma \ref{lem:pencil} & \texttt{Lem23a\_c}, \texttt{Lem23a\_t},
+\texttt{Gt\_resolvent\_iff}, \texttt{Lem23c\_c}, \texttt{Lem23c\_t}\\
+Proposition \ref{prop:barston} & \texttt{HypH.Prop24}\\
+Lemmas \ref{lem:energy}, \ref{lem:realpart} & \texttt{HypN.Lem31},
+\texttt{HypN.Lem32\_c}, \texttt{HypH.Lem32\_t}\\
+Lemmas \ref{lem:modulus}, \ref{lem:C0}, \ref{lem:Tt} & \texttt{HypN.Lem33},
+\texttt{Lem34}, \texttt{HypN.Lem35}\\
+Propositions \ref{prop:stab}, \ref{prop:eta7} & \texttt{TheoremD\_e},
+\texttt{HypH.Prop37}\\
+Lemmas \ref{lem:outerdec}, \ref{lem:pert}, Proposition \ref{prop:inner} &
+\texttt{Lem41}, \texttt{Lem42}, \texttt{Prop51}\\
+Lemmas \ref{lem:enest}, \ref{lem:Cv} & \texttt{HypN.Lem81}, \texttt{Lem91}\\
+Theorem \ref{thm:wholeline}, Proposition \ref{prop:nonmono} &
+\texttt{Theorem11\_1}, \texttt{Proposition11\_2}\\
+Hypotheses: \textbf{(H)}, Section \ref{sec:other} & \texttt{HypH},
+\texttt{HypL}, \texttt{HypN}\\
+\bottomrule
+\end{tabular}
+\caption{Statements in the paper and in the Lean project.}
+\label{tab:lean}
+\end{table}
+
+The operators are given by their graphs with the domains of Section
+\ref{sec:framework}. A number $z$ belongs to the resolvent set if $z-G$ is a
+bijection from the domain onto the space, and the inverse is then bounded because
+the operators are closed. Asymptotic statements are limits along an arbitrary
+filter, which includes all sequences, or are written with $\epsilon$ and
+$\eta_0$. In Theorem \ref{thm:nonlinear} the eigenvalue is given by a nonzero
+eigenfunction of the linearized equations with velocity and magnetic field in
+$C^2$, pressure in $C^1$ and derivatives through order two in $L^2(\Omega)$. The
+solutions obtained there are classical and continuous in time with values in
+$H^2(\Omega)$. The theorem \texttt{HypN.instab\_of\_spec} derives the same
+conclusion from a spectral point with $\Re z>0$ of the constant-resistivity
+operator of Theorem \ref{thm:visc}. The remark after Theorem
+\ref{thm:nonlinear} is \texttt{HypN.instab\_small}, and the profile
+$F'=e^{-x^6}$ is treated in \texttt{F6\_hyp} and \texttt{F6\_unstable}.
+
+The formal proof differs from the written one in the following places.
+\begin{itemize}[leftmargin=1.4em]
+\item Theorem \ref{thm:diffusion} is proved in the original flux variable $\psi$.
+Lemma \ref{lem:enest} is proved separately in the variable $\chi$ used here.
+\item For Theorem \ref{thm:wholeline} at very long waves with constant
+resistivity, a corrected slip and direct estimates replace the compactness
+argument.
+\item In Lemma \ref{lem:outerdec} the coercivity and the asymptotics of $J_k$
+follow from the ground-state representation and a trial function.
+\item In Lemma \ref{lem:fredholm} isolated spectrum follows from the
+punctured-neighbourhood theorem for Fredholm operators.
+\item Several other compactness arguments are replaced by estimates with explicit
+rates.
+\end{itemize}
+The project also proves the decimal values given in Section \ref{sec:results} for
+$\lambda_*$, $\kappa_*$, $c_*$, $I$ and $I_v$. The computations of Section
+\ref{sec:numerics} are not part of it. It has 208 modules and about $52{,}000$
+lines. The theorems depend only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+%=====================================================================
 \section{Open problems}\label{sec:open}
 
 \begin{itemize}[leftmargin=1.4em]
@@ -2053,12 +2137,18 @@ oppositely directed magnetic field, \emph{Nuovo Cimento} \textbf{23} (1962),
 Equations}, Lecture Notes in Math. 840, Springer, 1981.
 \bibitem{Kato} T. Kato, \emph{Perturbation Theory for Linear Operators},
 Springer, 1995.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and
+programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in
+Comput. Sci. 12699, Springer, 2021, 625--635.
 \bibitem{LSC} N.~F. Loureiro, A.~A. Schekochihin and S.~C. Cowley, Instability of
 current sheets and formation of plasmoid chains, \emph{Phys. Plasmas}
 \textbf{14} (2007), 100703.
 \bibitem{LU} N.~F. Loureiro and D.~A. Uzdensky, Magnetic reconnection: from the
 Sweet--Parker model to stochastic plasmoid chains, \emph{Plasma Phys. Control.
 Fusion} \textbf{58} (2016), 014021.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in
+\emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP
+2020)}, 367--381.
 \bibitem{Parker} E.~N. Parker, Sweet's mechanism for merging magnetic fields in
 conducting fluids, \emph{J. Geophys. Res.} \textbf{62} (1957), 509--520.
 \bibitem{Pazy} A. Pazy, \emph{Semigroups of Linear Operators and Applications to
